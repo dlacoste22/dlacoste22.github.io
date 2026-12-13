@@ -239,13 +239,13 @@ footer.site { border-top: 1px solid var(--line); padding-block: 48px 40px; backg
 .pager .nm { font-family: var(--display); font-size: 21px; line-height: 1.25; }
 .pager .next { text-align: right; }
 @media (max-width: 560px) { .pager { grid-template-columns: 1fr; } .pager .next { text-align: left; } }
-.movies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-.movies figure { margin: 0; }
-.movies video { width: 100%; max-width: 100%; display: block; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-.movies figure { scroll-margin-top: 90px; }
-.movies figcaption a { color: inherit; }
-.movies figcaption { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 6px; }
-@media (max-width: 560px) { .movies { grid-template-columns: 1fr; } }
+dialog.movie { padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-raised); color: var(--fg); width: min(900px, calc(100vw - 32px)); max-height: calc(100vh - 32px); }
+dialog.movie::backdrop { background: rgba(0, 0, 0, 0.7); }
+dialog.movie .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+dialog.movie .cap { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+dialog.movie button { font: inherit; font-size: 14px; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 3px 12px; cursor: pointer; }
+dialog.movie button:hover { border-color: var(--accent); color: var(--accent); }
+dialog.movie video { display: block; width: 100%; max-height: calc(100vh - 110px); background: #fff; }
 </style>
 </head>
 <body>
@@ -287,11 +287,7 @@ footer.site { border-top: 1px solid var(--line); padding-block: 48px 40px; backg
         </div>
         <div>
           <h2>Membranes, cytoskeleton and proteins</h2>
-          <p>We also studied membranes coupled to an elastic meshwork, which shows a jump in effective surface tension at the mesh size, and the mechanical factors, including protein shape, that control how fast a protein diffuses in a membrane. Here is how the local deformation of a membrane by a membrane protein affects its own mobility, in a floppy (<a href="#movie-sm1" data-play="movie-sm1">Movie SM1</a>) and in a tense membrane (<a href="#movie-sm2" data-play="movie-sm2">Movie SM2</a>).</p>
-          <div class="movies">
-            <figure id="movie-sm1"><video src="talks/movie-sm1.mp4" controls loop muted playsinline preload="metadata"></video><figcaption>Movie SM1 · <a href="talks/movie-sm1.mp4">open file</a> · floppy membrane</figcaption></figure>
-            <figure id="movie-sm2"><video src="talks/movie-sm2.mp4" controls loop muted playsinline preload="metadata"></video><figcaption>Movie SM2 · <a href="talks/movie-sm2.mp4">open file</a> · tense membrane</figcaption></figure>
-          </div>
+          <p>We also studied membranes coupled to an elastic meshwork, which shows a jump in effective surface tension at the mesh size, and the mechanical factors, including protein shape, that control how fast a protein diffuses in a membrane. Here is how the local deformation of a membrane by a membrane protein affects its own mobility, in a floppy (<a href="talks/movie-sm1.mp4" data-movie="talks/movie-sm1.mp4" data-caption="Movie SM1 · floppy membrane">Movie SM1</a>) and in a tense membrane (<a href="talks/movie-sm2.mp4" data-movie="talks/movie-sm2.mp4" data-caption="Movie SM2 · tense membrane">Movie SM2</a>).</p>
         </div>
       </div>
     </div>
@@ -466,18 +462,28 @@ footer.site { border-top: 1px solid var(--line); padding-block: 48px 40px; backg
     </div>
   </div>
 </footer>
+<dialog class="movie" id="movie-dialog" aria-label="Movie">
+  <div class="bar"><span class="cap" id="movie-cap"></span><button type="button" id="movie-close">Close</button></div>
+  <video id="movie-video" controls loop playsinline></video>
+</dialog>
 <script>
-document.querySelectorAll('a[data-play]').forEach(function (a) {
-  a.addEventListener('click', function (e) {
-    var fig = document.getElementById(a.dataset.play);
-    var v = fig && fig.querySelector('video');
-    if (!v) return;
-    e.preventDefault();
-    fig.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    v.currentTime = 0;
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
+(function () {
+  var dlg = document.getElementById('movie-dialog'), vid = document.getElementById('movie-video');
+  if (!dlg || typeof dlg.showModal !== 'function') return; // old browsers: the link opens the file
+  document.querySelectorAll('a[data-movie]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('movie-cap').textContent = a.dataset.caption || '';
+      vid.src = a.dataset.movie;
+      dlg.showModal();
+      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    });
   });
-});
+  function stop() { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+  document.getElementById('movie-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('close', stop);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
 </script>
 </body>
 </html>
