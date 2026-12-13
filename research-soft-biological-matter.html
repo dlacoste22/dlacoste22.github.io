@@ -239,6 +239,11 @@ footer.site { border-top: 1px solid var(--line); padding-block: 48px 40px; backg
 .pager .nm { font-family: var(--display); font-size: 21px; line-height: 1.25; }
 .pager .next { text-align: right; }
 @media (max-width: 560px) { .pager { grid-template-columns: 1fr; } .pager .next { text-align: left; } }
+.movies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.movies figure { margin: 0; }
+.movies video { width: 100%; max-width: 100%; display: block; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.movies figcaption { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 6px; }
+@media (max-width: 560px) { .movies { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -280,7 +285,11 @@ footer.site { border-top: 1px solid var(--line); padding-block: 48px 40px; backg
         </div>
         <div>
           <h2>Membranes, cytoskeleton and proteins</h2>
-          <p>We also studied membranes coupled to an elastic meshwork, which shows a jump in effective surface tension at the mesh size, and the mechanical factors, including protein shape, that control how fast a protein diffuses in a membrane. Here is how the local deformation of a membrane by a membrane protein affects its own mobility, in a floppy (<a href="talks/Movie%20SM1.mpg">Movie SM1</a>) and in a tense membrane (<a href="talks/Movie%20SM2.mpg">Movie SM2</a>).</p>
+          <p>We also studied membranes coupled to an elastic meshwork, which shows a jump in effective surface tension at the mesh size, and the mechanical factors, including protein shape, that control how fast a protein diffuses in a membrane. Here is how the local deformation of a membrane by a membrane protein affects its own mobility, in a floppy (<a href="talks/movie-sm1.mp4">Movie SM1</a>) and in a tense membrane (<a href="talks/movie-sm2.mp4">Movie SM2</a>).</p>
+          <div class="movies">
+            <figure><video src="talks/movie-sm1.mp4" controls loop muted playsinline preload="metadata"></video><figcaption>Movie SM1 · floppy membrane</figcaption></figure>
+            <figure><video src="talks/movie-sm2.mp4" controls loop muted playsinline preload="metadata"></video><figcaption>Movie SM2 · tense membrane</figcaption></figure>
+          </div>
         </div>
       </div>
     </div>
