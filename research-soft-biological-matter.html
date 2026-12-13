@@ -242,6 +242,8 @@ footer.site { border-top: 1px solid var(--line); padding-block: 48px 40px; backg
 .movies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
 .movies figure { margin: 0; }
 .movies video { width: 100%; max-width: 100%; display: block; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.movies figure { scroll-margin-top: 90px; }
+.movies figcaption a { color: inherit; }
 .movies figcaption { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 6px; }
 @media (max-width: 560px) { .movies { grid-template-columns: 1fr; } }
 </style>
@@ -285,10 +287,10 @@ footer.site { border-top: 1px solid var(--line); padding-block: 48px 40px; backg
         </div>
         <div>
           <h2>Membranes, cytoskeleton and proteins</h2>
-          <p>We also studied membranes coupled to an elastic meshwork, which shows a jump in effective surface tension at the mesh size, and the mechanical factors, including protein shape, that control how fast a protein diffuses in a membrane. Here is how the local deformation of a membrane by a membrane protein affects its own mobility, in a floppy (<a href="talks/movie-sm1.mp4">Movie SM1</a>) and in a tense membrane (<a href="talks/movie-sm2.mp4">Movie SM2</a>).</p>
+          <p>We also studied membranes coupled to an elastic meshwork, which shows a jump in effective surface tension at the mesh size, and the mechanical factors, including protein shape, that control how fast a protein diffuses in a membrane. Here is how the local deformation of a membrane by a membrane protein affects its own mobility, in a floppy (<a href="#movie-sm1" data-play="movie-sm1">Movie SM1</a>) and in a tense membrane (<a href="#movie-sm2" data-play="movie-sm2">Movie SM2</a>).</p>
           <div class="movies">
-            <figure><video src="talks/movie-sm1.mp4" controls loop muted playsinline preload="metadata"></video><figcaption>Movie SM1 · floppy membrane</figcaption></figure>
-            <figure><video src="talks/movie-sm2.mp4" controls loop muted playsinline preload="metadata"></video><figcaption>Movie SM2 · tense membrane</figcaption></figure>
+            <figure id="movie-sm1"><video src="talks/movie-sm1.mp4" controls loop muted playsinline preload="metadata"></video><figcaption>Movie SM1 · <a href="talks/movie-sm1.mp4">open file</a> · floppy membrane</figcaption></figure>
+            <figure id="movie-sm2"><video src="talks/movie-sm2.mp4" controls loop muted playsinline preload="metadata"></video><figcaption>Movie SM2 · <a href="talks/movie-sm2.mp4">open file</a> · tense membrane</figcaption></figure>
           </div>
         </div>
       </div>
@@ -464,5 +466,18 @@ footer.site { border-top: 1px solid var(--line); padding-block: 48px 40px; backg
     </div>
   </div>
 </footer>
+<script>
+document.querySelectorAll('a[data-play]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var fig = document.getElementById(a.dataset.play);
+    var v = fig && fig.querySelector('video');
+    if (!v) return;
+    e.preventDefault();
+    fig.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    v.currentTime = 0;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  });
+});
+</script>
 </body>
 </html>
